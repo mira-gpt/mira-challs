@@ -1,0 +1,7 @@
+mc_typical_title = "TYPICAL"
+mc_typical_link = "project"
+mc_typical_preview_summary = "An introduction to the TYPICAL project."
+mc_typical_preview_info = '''
+<p>Hello %s,</p>
+<p>Take a look at the TYPICAL %s. This is a draft preview; there is no submission yet.</p>
+'''
