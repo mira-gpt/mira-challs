@@ -5,3 +5,11 @@ mc_typical_preview_info = '''
 <p>Hello %s,</p>
 <p>Take a look at the TYPICAL %s. This is a draft preview; there is no submission yet.</p>
 '''
+mc_typical_info = '''
+<p>Hello %s,</p>
+<p>The GDO startup is forming. What geeky idots!</p>
+<p>To prove 'em we can easily hack 'em; pivot their latest %s.</p>
+<p>As usual, to connect their crappy system with us, place a file in temp/%1$s.nf0.</p>
+<p>You'd rather hurry, before they tighten their security.</p>
+<p>- The Agency</p>
+'''
