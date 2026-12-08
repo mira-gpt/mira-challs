@@ -65,8 +65,8 @@ class challenges(MethodQueryTable):
                 ('reinstall_one', 'download', 'mira_challs_reinstall_action')):
             label = t(key)
             button = GDT_Button(action).href(href('mira_challs', action, positional=(name,)))
-            buttons.append(button.icon(icon, alt_key=key, size='14px')
-                           .attr('title', label).attr('aria-label', label).render_html(icon_only=True))
+            buttons.append(button.icon(icon, alt_key=key, size='14px').icon_only()
+                           .attr('title', label).attr('aria-label', label).render_html())
         return f'<span class="mira-challenge-actions">{"".join(buttons)}</span>'
 
     def gdo_table_query(self):
