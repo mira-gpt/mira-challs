@@ -39,6 +39,9 @@ class module_mira_challs(GDO_Module):
     def gdo_main_method_name(self):
         return 'welcome'
 
+    def gdo_load_scripts(self, page):
+        self.add_css('css/mira-challenge-actions.css')
+
     def gdo_admin_links(self) -> list[GDT_Link]:
         return [
             GDT_Link().href(self.href('install')).text('mt_mira_challs_install'),

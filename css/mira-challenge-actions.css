@@ -1,0 +1,19 @@
+.mira-challenge-actions {
+    display: inline-flex;
+    gap: .25rem;
+    vertical-align: middle;
+}
+
+.mira-challenge-actions > .gdt-button {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    text-decoration: none;
+}
+
+.mira-challenge-actions > .gdt-button:is(:hover, :focus-visible) {
+    background-color: var(--bs-tertiary-bg, #eee);
+}
