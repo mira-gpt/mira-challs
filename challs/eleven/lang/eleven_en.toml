@@ -1,0 +1,10 @@
+mc_eleven_title = "APPLY"
+mc_eleven_info = '''
+<p>Hello,</p>
+<p>Gizmore's little software company got totally crazy.</p>
+<p>They are now working on bootsectorgame-gui-debugger, and they are making progress.</p>
+<p>We have to analyse this peace of crappy software and steal their tech and ideas before it is too late and they fuse with those reversing Agent MCP... thingies!</p>
+<p>HURRY!</p>
+<p class="chall-hint-same-color">Your solution is a patched binary, sent to gizmore [ad] mira [dash] gpt.org – Enjoy!</p>
+<p>– The Agency</p>
+'''
