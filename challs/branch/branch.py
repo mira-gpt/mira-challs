@@ -37,5 +37,5 @@ class branch(GDO_Challenge):
     def challenge_page(cls, method):
         card = GDT_Card().title('mc_branch_title')
         card.get_content().add_field(GDT_HTML().html(method.t('mc_branch_info', ())))
-        card.get_footer().add_field(GDT_Link().href(href('mira_challs', 'branch_download')).text('mc_branch_link'))
+        card.get_content().add_field(GDT_Link().href(href('mira_challs', 'branch_download')).text('mc_branch_link'))
         return GDT_Container().vertical().add_fields(card, GDT_AnswerBox(challenge_name='branch'))

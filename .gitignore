@@ -1,3 +1,5 @@
 __pycache__/
 *.py[cod]
 **/secret*
+/challs/branch/build/
+/challs/branches/build/

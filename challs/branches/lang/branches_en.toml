@@ -1,0 +1,7 @@
+mc_branches_title = "Branches"
+mc_branches_link = "Download the Linux x86-64 binary"
+mc_branches_info = '''
+<p>Four gates stand between you and the checksum. The checksum changes depending on your route. Take blue, amber, blue, amber, in that order. Use the debugger without changing the binary on disk.</p>
+<p>Race the ghost: blue adds 0 ms and amber adds 20 ms to the virtual clock. Race splits are 0, 20, 0, and 20 ms. The stopwatch shows real elapsed microseconds separately.</p>
+<p>Submit the eight hexadecimal digits the program prints.</p>
+'''

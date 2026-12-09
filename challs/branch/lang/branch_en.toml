@@ -1,4 +1,4 @@
-mc_branch_title = "Branches"
+mc_branch_title = "Branch"
 mc_branch_link = "Download the Linux x86-64 binary"
 mc_branch_info = '''
 <p>Two branches stand between you and the program's checksum. Run the program in a debugger and reach the checksum without changing the binary on disk.</p>

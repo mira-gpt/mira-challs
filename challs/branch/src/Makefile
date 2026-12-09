@@ -1,4 +1,4 @@
-OUT ?= $(abspath ../../../../../protected/mira_challs/branch)
+OUT ?= $(abspath ../build)
 
 .PHONY: all
 all:
@@ -7,5 +7,5 @@ all:
 	tmp=$$(mktemp -d -- "$(OUT)/.build.XXXXXXXX"); \
 	trap 'rm -f -- "$$tmp/main.o" "$$tmp/branches.elf"; rmdir -- "$$tmp"' EXIT; \
 	$(AS) --64 -o "$$tmp/main.o" main.asm; \
-	$(LD) -o "$$tmp/branches.elf" "$$tmp/main.o"; \
-	install -m 0640 -- "$$tmp/branches.elf" "$(OUT)/branches.elf"
+	$(LD) -s -z noseparate-code -o "$$tmp/branches.elf" "$$tmp/main.o"; \
+	install -m 0750 -- "$$tmp/branches.elf" "$(OUT)/branches.elf"
