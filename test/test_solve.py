@@ -3,6 +3,7 @@ from unittest.mock import MagicMock, patch
 
 from gdo.base.Application import Application
 from gdo.base.Render import Mode
+from gdo.core.GDT_Password import GDT_Password
 from gdo.mira_challs.GDT_ChallSecret import GDT_ChallSecret
 from gdo.mira_challs.GDO_Challenge import GDO_Challenge
 from gdo.mira_challs.method.solve import solve
@@ -38,11 +39,20 @@ class SolveTest(unittest.TestCase):
     def test_fixed_hash(self):
         class Fixed(GDO_Challenge):
             pass
-        self.record.gdo_val.return_value = GDT_ChallSecret.hash('answer')
+        with patch.object(GDT_ChallSecret, 'SALT_LEN', 4):
+            self.record.gdo_val.return_value = GDT_ChallSecret.hash('Straße')
         with patch('gdo.mira_challs.GDO_Challenge.GDO_Challenge.table') as table:
             table.return_value.get_by_vals.return_value = self.record
-            self.assertTrue(Fixed().check_answer('answer'))
+            self.assertTrue(Fixed().check_answer('STRASSE'))
+            self.assertTrue(Fixed().check_answer('Straße'))
             self.assertFalse(Fixed().check_answer('incorrect'))
+            self.assertFalse(Fixed().check_answer('İ' * 25))
+
+    def test_existing_mixed_case_hash_still_accepts_exact_spelling(self):
+        with patch.object(GDT_Password, 'SALT_LEN', 4):
+            original = GDT_Password.hash('Legacy Answer')
+        self.assertTrue(GDT_ChallSecret.check(original, 'Legacy Answer'))
+        self.assertFalse(GDT_Password.check(original, 'legacy answer'))
 
     def test_custom_checker(self):
         self.record.gdo_val.return_value = 'a stored hash must not bypass an override'

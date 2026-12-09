@@ -50,7 +50,7 @@ class EditTest(unittest.TestCase):
         self.assertTrue(form.get_field('solution').is_secret())
 
     def test_long_multibyte_solution_is_rejected_before_writes(self):
-        self.fields(solution='é' * 37)
+        self.fields(solution='İ' * 25)
         with patch.object(edit, 'get_challenge', return_value=self.record), \
              patch.object(edit, 'get_form', return_value=self.form), \
              patch('gdo.mira_challs.method.edit.supports_static_answer', return_value=True), \

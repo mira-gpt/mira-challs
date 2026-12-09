@@ -13,7 +13,7 @@ class ErrectionTest(unittest.TestCase):
     def test_install_and_verify(self):
         with patch('gdo.mira_challs.challs.Errection.Errection.secret_text', return_value='Hello world!'):
             values = Errection().install_values()
-        self.assertEqual(2, values['chall_score'])
+        self.assertEqual(3, values['chall_score'])
         record = MagicMock()
         record.gdo_val.return_value = values['chall_secret']
         with patch('gdo.mira_challs.GDO_Challenge.GDO_Challenge.table') as table:

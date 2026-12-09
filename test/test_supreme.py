@@ -5,16 +5,16 @@ from gdo.mira_challs.challs.Supreme.Supreme import Supreme
 
 
 class SupremeTest(unittest.TestCase):
-    def test_install_and_case_sensitive_answer(self):
+    def test_install_and_casefold_answer(self):
         with patch('gdo.mira_challs.challs.Supreme.Supreme.secret_answer', return_value='ExampleAnswer'):
             values = Supreme().install_values()
-        self.assertEqual(3, values['chall_score'])
+        self.assertEqual(4, values['chall_score'])
         record = MagicMock()
         record.gdo_val.return_value = values['chall_secret']
         with patch('gdo.mira_challs.GDO_Challenge.GDO_Challenge.table') as table:
             table.return_value.get_by_vals.return_value = record
             self.assertTrue(Supreme().check_answer('ExampleAnswer'))
-            self.assertFalse(Supreme().check_answer('exampleanswer'))
+            self.assertTrue(Supreme().check_answer('exampleanswer'))
             self.assertFalse(Supreme().check_answer('wrong'))
             self.assertFalse(Supreme().check_answer('x' * 73))
 

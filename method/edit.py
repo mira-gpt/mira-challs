@@ -65,7 +65,7 @@ class edit(MethodForm):
         solution = None
         if supports_static_answer(record.gdo_val('chall_name')):
             solution = form.get_field('solution').get_val()
-            if solution and len(solution.encode('utf-8')) > 72:
+            if solution and len(solution.casefold().encode('utf-8')) > GDT_ChallSecret.MAX_BYTES:
                 return self.err('err_mira_challs_edit_solution')
         existing = {tag.gdo_val('tag_name').casefold(): tag.gdo_val('tag_name') for tag in record.get_tags()}
         desired = {name.casefold(): name for name in names}
