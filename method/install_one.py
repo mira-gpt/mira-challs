@@ -3,7 +3,6 @@ from gdo.core.GDT_String import GDT_String
 from gdo.form.MethodForm import MethodForm
 from gdo.mira_challs.GDO_Challenge import GDO_Challenge
 from gdo.mira_challs.ChallengeBoards import ChallengeBoards
-from gdo.mira_challs.method.install import discover_challenges
 from gdo.tags.GDT_Tags import GDT_Tags
 
 
@@ -23,16 +22,14 @@ class install_one(MethodForm):
 
     def form_submitted(self):
         name = self.param_val('named')
-        ready, _ = discover_challenges()
         destination = href('mira_challs', 'install')
-        if name not in ready or GDO_Challenge.table().get_by_vals({'chall_name': name}):
-            return self.redirect_err(destination, 'err_mira_challs_install_unavailable', (name,))
-        try:
-            challenge = GDO_Challenge.load_challenge(name)
-            values = challenge.install_values()
-            tags = GDT_Tags.parse_names(challenge.get_challenge_tags())
-        except (OSError, ValueError):
-            return self.redirect_err(destination, 'err_mira_challs_install_unavailable', (name,))
+        if GDO_Challenge.table().get_by_vals({'chall_name': name}):
+            return self.redirect_err(destination, 'err_mira_challs_install_already', (name,))
+        # Discovery can mark a broken challenge as incomplete, but a direct
+        # install must surface its real load or setup error to WebError.
+        challenge = GDO_Challenge.load_challenge(name)
+        values = challenge.install_values()
+        tags = GDT_Tags.parse_names(challenge.get_challenge_tags())
         record = GDO_Challenge.blank(values).insert()
         for tag in tags:
             record.add_tag(tag, allow_creation=True)

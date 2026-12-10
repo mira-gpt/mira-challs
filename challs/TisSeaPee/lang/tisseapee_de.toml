@@ -1,0 +1,4 @@
+mc_tisseapee_title = "TisSeaPee"
+mc_tisseapee_info = """<p>Mira hat ein Starter-Token für dich, gibt es aber nur über den direkten TCP-Connector aus. Verbinde dich, melde dich an und rufe <code>mira.starter</code> mit dem Präfix des Connectors auf.</p>
+<p>Verknüpfe dein TCP-Konto zuerst mit deinem Webkonto. Kopiere dann die ausgegebene Zeile in das Antwortfeld. Sende dein Webpasswort nicht über unverschlüsseltes TCP.</p>"""
+mc_tisseapee_connect = "So verbindest du dich per TCP mit PyGDO"

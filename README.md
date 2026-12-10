@@ -32,6 +32,18 @@ the path with `PYGDO_BJ_SECRET_PATH`; on separate hosts provision the same
 private 64-hex-character key securely on each. This shared core token protocol avoids a module dependency in either
 direction. Existing unrelated secrets are not used.
 
+**TisSeaPee** is a one-point TCP starter challenge. Link the TCP identity to
+the account that will submit the answer, run `mira.starter` in a private,
+authenticated TCP session, then submit its output on the challenge page.
+The token is tied to the linked account and is not a login credential.
+
+Before installing TisSeaPee, provision a dedicated 32-byte random key as 64
+lowercase hexadecimal characters in `protected/mira_challs/TisSeaPee.key`.
+Only the Dog issuer and website verifier should have read access. The path
+can be overridden with `PYGDO_TISSEAPEE_SECRET_PATH` on both processes.
+Never commit the key or place it in a public directory. Load the new Mira
+method in Dog and install the challenge via `mira_challs.install`.
+
 ### Install challenges
 
 `mira_challs.install` lists uninstalled challenge folders for owners.

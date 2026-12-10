@@ -86,7 +86,6 @@ class InstallTest(unittest.TestCase):
         record = MagicMock()
         record.insert.return_value = record
         with patch('gdo.mira_challs.method.install_one.href', return_value='/install'), \
-             patch('gdo.mira_challs.method.install_one.discover_challenges', return_value=(['BJ', 'APPLY'], [])), \
              patch('gdo.mira_challs.method.install_one.ChallengeBoards.ensure') as ensure_board, \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.load_challenge') as load, \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.table', return_value=table), \
@@ -109,23 +108,44 @@ class InstallTest(unittest.TestCase):
         table = MagicMock()
         table.get_by_vals.return_value = None
         with patch('gdo.mira_challs.method.install_one.href', return_value='/install'), \
-             patch('gdo.mira_challs.method.install_one.discover_challenges', return_value=(['BJ'], [])), \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.load_challenge') as load, \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.table', return_value=table), \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.blank') as blank:
             load.return_value.get_challenge_tags.return_value = 'challenge,invalid tag'
-            self.assertEqual('unavailable', method.form_submitted())
+            with self.assertRaises(ValueError):
+                method.form_submitted()
             blank.assert_not_called()
+        method.redirect_err.assert_not_called()
 
-    def test_incomplete_or_already_installed_is_not_inserted(self):
+    def test_incomplete_challenge_surfaces_the_loader_error(self):
         with patch('gdo.base.Application.Application.get_mode', return_value=None):
             method = install_one()
         method.param_val = MagicMock(return_value='Mirage')
         method.redirect_err = MagicMock(return_value='unavailable')
         with patch('gdo.mira_challs.method.install_one.href', return_value='/install'), \
-             patch('gdo.mira_challs.method.install_one.discover_challenges', return_value=(['BJ'], ['Mirage'])), \
+             patch('gdo.mira_challs.method.install_one.GDO_Challenge.table') as table, \
+             patch('gdo.mira_challs.method.install_one.GDO_Challenge.load_challenge',
+                   side_effect=ImportError('missing module')), \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.blank') as blank:
-            self.assertEqual('unavailable', method.form_submitted())
+            table.return_value.get_by_vals.return_value = None
+            with self.assertRaisesRegex(ImportError, 'missing module'):
+                method.form_submitted()
+            blank.assert_not_called()
+        method.redirect_err.assert_not_called()
+
+    def test_missing_signing_key_surfaces_the_original_error(self):
+        with patch('gdo.base.Application.Application.get_mode', return_value=None):
+            method = install_one()
+        method.param_val = MagicMock(return_value='TisSeaPee')
+        missing = FileNotFoundError('missing signing key')
+        with patch('gdo.mira_challs.method.install_one.href', return_value='/install'), \
+             patch('gdo.mira_challs.method.install_one.GDO_Challenge.table') as table, \
+             patch('gdo.mira_challs.challs.TisSeaPee.TisSeaPee.starter_secret', side_effect=missing), \
+             patch('gdo.mira_challs.method.install_one.GDO_Challenge.blank') as blank:
+            table.return_value.get_by_vals.return_value = None
+            with self.assertRaises(FileNotFoundError) as raised:
+                method.form_submitted()
+            self.assertIs(missing, raised.exception)
             blank.assert_not_called()
 
     def test_concurrent_install_is_not_overwritten(self):
@@ -136,8 +156,10 @@ class InstallTest(unittest.TestCase):
         table = MagicMock()
         table.get_by_vals.return_value = MagicMock()
         with patch('gdo.mira_challs.method.install_one.href', return_value='/install'), \
-             patch('gdo.mira_challs.method.install_one.discover_challenges', return_value=(['BJ'], [])), \
+             patch('gdo.mira_challs.method.install_one.GDO_Challenge.load_challenge') as load, \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.table', return_value=table), \
              patch('gdo.mira_challs.method.install_one.GDO_Challenge.blank') as blank:
             self.assertEqual('unavailable', method.form_submitted())
+            method.redirect_err.assert_called_once_with('/install', 'err_mira_challs_install_already', ('BJ',))
+            load.assert_not_called()
             blank.assert_not_called()
