@@ -94,4 +94,4 @@ class challenges(MethodQueryTable):
     def render_chall_created(self, field, challenge):
         if field.get_val() is None:
             return '---'
-        return f'{field.render_format(Time.FMT_SHORT)} ({field.render_format(Time.FMT_AGO)})'
+        return f'{field.render_format(Time.FMT_SHORT)} ({field.render_age_html()})'

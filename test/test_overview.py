@@ -31,10 +31,12 @@ class OverviewTest(unittest.TestCase):
     def test_release_shows_short_date_and_age(self):
         field = MagicMock()
         field.get_val.return_value = '2026-11-20 10:23:00'
-        field.render_format.side_effect = ['11/20/2026 10:23', '2 days ago']
+        field.render_format.return_value = '11/20/2026 10:23'
+        field.render_age_html.return_value = '<span class="ago" data-ts="12345.678">2d</span>'
         self.assertEqual(self.method.render_chall_created(field, None),
-                         '11/20/2026 10:23 (2 days ago)')
-        self.assertEqual([call.args[0] for call in field.render_format.call_args_list], ['short', 'ago'])
+                         '11/20/2026 10:23 (<span class="ago" data-ts="12345.678">2d</span>)')
+        field.render_format.assert_called_once_with('short')
+        field.render_age_html.assert_called_once_with()
 
     def test_release_missing_date(self):
         field = MagicMock()
