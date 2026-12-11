@@ -1,0 +1,3 @@
+mc_thirteen_title = "thirteen"
+mc_thirteen_link = "Download the Linux x86-64 binary"
+mc_thirteen_info = "<p>A tiny ELF prints a hint. Find the answer and submit it as sixteen hexadecimal digits.</p>"

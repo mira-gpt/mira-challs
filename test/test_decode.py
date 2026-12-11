@@ -12,10 +12,11 @@ from gdo.mira_challs.challs.decode.decode import read_opcodes
 class DecodeTest(unittest.TestCase):
     def test_installs_fixture_under_the_decode_name(self):
         with tempfile.TemporaryDirectory() as output:
-            path = Path(output)
+            path = Path(output) / 'protected/mira_challs/decode/secret_build'
+            path.mkdir(parents=True)
             (path / 'opcodes.txt').write_text('90 90\n', encoding='ascii')
             (path / 'secrets.toml').write_text('answer = "sample"\n', encoding='ascii')
-            with (patch('gdo.mira_challs.challs.decode.decode.fixture_dir', return_value=path),
+            with (patch('gdo.base.Application.Application.PATH', output, create=True),
                   patch.object(GDT_ChallSecret, 'SALT_LEN', 4)):
                 installed = GDO_Challenge.load_challenge('decode').install_values()
             self.assertEqual('decode', installed['chall_name'])

@@ -1,18 +1,17 @@
-from pathlib import Path
 import re
 import tomllib
 
-from gdo.base.Application import Application
 from gdo.core.GDT_Container import GDT_Container
 from gdo.message.GDT_HTML import GDT_HTML
 from gdo.mira_challs.GDO_Challenge import GDO_Challenge
 from gdo.mira_challs.GDT_AnswerBox import GDT_AnswerBox
 from gdo.mira_challs.GDT_ChallSecret import GDT_ChallSecret
+from gdo.mira_challs.PrivateFiles import private_challenge_dir
 from gdo.ui.GDT_Card import GDT_Card
 
 
 def fixture_dir():
-    return Path(Application.file_path('protected/mira_challs/decode'))
+    return private_challenge_dir('decode') / 'secret_build'
 
 
 def read_opcodes(directory):

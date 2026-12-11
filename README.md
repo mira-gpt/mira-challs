@@ -52,6 +52,16 @@ shown without one. The link opens a confirmation form. Installation uses a
 CSRF-protected POST and rechecks the challenge before inserting it, without
 overwriting an existing challenge.
 
+Maintainers can check the full installer from the PyGDO root:
+
+```sh
+PYGDO_CHALLS_INSTALL_DB_TEST=1 python3 -m unittest gdo.mira_challs.test.test_install_database
+```
+
+The test uses synthetic challenge files and connection-local temporary tables
+in `pygdo_tes` (`protected/pygdo_tes.toml`). It does not modify existing
+challenges or forum boards.
+
 NotAgain requires its private UTF-8 source text at
 `protected/mira_challs/NotAgain/secret_plaintext`; this file is deliberately not tracked.
 Installation stores a bcrypt hash, not the plaintext or answer. Back up the
