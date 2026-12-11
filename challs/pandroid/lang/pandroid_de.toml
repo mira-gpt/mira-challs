@@ -1,0 +1,4 @@
+mc_pandroid_title = "pandroid"
+mc_pandroid_info = """<p>Hole die Antwort auf <code>android.flag</code> vom Android-Connector, ohne die offizielle App zu benutzen. Nutze das Befehlspräfix des Connectors, verknüpfe dein eigenes Android-Konto mit deinem Webkonto und reiche das Token ein, das du zurückbekommst. Verwende nur deine eigenen Gerätezugangsdaten.</p>
+<p>Tipp: In der GDOv8-Lizenz steht eine ungewöhnliche Bitte zum Thema Tee.</p>"""
+mc_pandroid_connect = "So verknüpfst du Connector-Konten"

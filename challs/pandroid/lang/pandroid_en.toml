@@ -1,0 +1,4 @@
+mc_pandroid_title = "pandroid"
+mc_pandroid_info = """<p>Get the reply to <code>android.flag</code> from the Android connector without using the official app. Use the connector’s command prefix, link your own Android connector account to your web account, and submit the token it returns. Use only your own device credentials.</p>
+<p>Hint: the GDOv8 license has an unusual request about tea.</p>"""
+mc_pandroid_connect = "See how to link connector accounts"
