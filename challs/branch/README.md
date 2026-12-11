@@ -2,7 +2,8 @@
 
 This challenge builds a standalone Linux x86-64 ELF from one GNU assembly
 file. Run `make -C challs/branch/src` from the Mira Challenges module directory.
-The build needs GNU binutils and places the ELF in `challs/branch/build/`.
+The build needs GNU binutils and places the ELF in PyGDO's
+`protected/mira_challs/branch/secret_build/`.
 For an install, stage it as `branches.elf` under PyGDO's
 `protected/mira_challs/branch/` directory. Supply the corresponding answer
 in the private `secrets.toml` alongside it, using the key `answer`.

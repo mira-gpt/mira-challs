@@ -1,7 +1,7 @@
 """A separator-free Morse puzzle, inspired by the GWF3 challenge."""
 import hashlib
 import re
-from pathlib import Path
+from gdo.mira_challs.PrivateFiles import private_challenge_dir
 
 from gdo.core.GDT_Container import GDT_Container
 from gdo.message.GDT_HTML import GDT_HTML
@@ -15,7 +15,7 @@ MORSE = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?:;!-/@()&=+',
 
 
 def plaintext():
-    return Path(__file__).with_name('secret_plaintext').read_text(encoding='utf-8')
+    return (private_challenge_dir('NotAgain') / 'secret_plaintext').read_text(encoding='utf-8')
 
 
 def compatible(text):

@@ -1,6 +1,6 @@
 """Supreme, adapted from the GWF3 challenge."""
 from html import escape
-from pathlib import Path
+from gdo.mira_challs.PrivateFiles import private_challenge_dir
 
 from gdo.core.GDT_Container import GDT_Container
 from gdo.message.GDT_HTML import GDT_HTML
@@ -11,7 +11,7 @@ from gdo.ui.GDT_Card import GDT_Card
 
 
 def secret_answer():
-    answer = Path(__file__).with_name('secret_answer').read_text(encoding='utf-8').strip()
+    answer = (private_challenge_dir('Supreme') / 'secret_answer').read_text(encoding='utf-8').strip()
     if not answer or len(answer.encode('utf-8')) > 72:
         raise ValueError('Supreme answer is missing or too long for bcrypt')
     return answer

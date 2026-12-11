@@ -1,4 +1,4 @@
-OUT ?= $(abspath ../build)
+OUT ?= $(abspath ../../../../../protected/mira_challs/$(notdir $(abspath ..))/secret_build)
 
 .PHONY: all
 all:

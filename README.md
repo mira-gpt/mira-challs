@@ -53,17 +53,17 @@ CSRF-protected POST and rechecks the challenge before inserting it, without
 overwriting an existing challenge.
 
 NotAgain requires its private UTF-8 source text at
-`challs/NotAgain/secret_plaintext`; this file is deliberately not tracked.
+`protected/mira_challs/NotAgain/secret_plaintext`; this file is deliberately not tracked.
 Installation stores a bcrypt hash, not the plaintext or answer. Back up the
 source securely: changing it later changes the puzzle without updating the
 installed answer.
 
-Errection similarly requires the local files `challs/Errection/secret_message`
+Errection similarly requires the local files `protected/mira_challs/Errection/secret_message`
 and `secret_plaintext`. The former is displayed to players; the latter is the
 corrected message used to create the installed answer hash. Keep them in sync.
 
 Supreme requires its case-sensitive answer in the private UTF-8 file
-`challs/Supreme/secret_answer`. Installation stores a bcrypt hash of the answer;
+`protected/mira_challs/Supreme/secret_answer`. Installation stores a bcrypt hash of the answer;
 the file is ignored by Git and must be provisioned separately on each install.
 
 APPLY is reviewed manually. After reviewing a submission, an administrator can

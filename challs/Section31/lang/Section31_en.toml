@@ -1,0 +1,6 @@
+mc_section31_title = "Section31"
+mc_section31_link = "Download the Linux x86-64 binary"
+mc_section31_info = '''
+<p>Section31 is a tiny Linux binary that prints a password and exits. The password it prints is not the one we want.</p>
+<p>Find the real password and submit its sixteen hexadecimal digits without the trailing newline.</p>
+'''

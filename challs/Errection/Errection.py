@@ -2,7 +2,7 @@
 import hashlib
 import re
 from html import escape
-from pathlib import Path
+from gdo.mira_challs.PrivateFiles import private_challenge_dir
 
 from gdo.core.GDT_Container import GDT_Container
 from gdo.message.GDT_HTML import GDT_HTML
@@ -13,7 +13,7 @@ from gdo.ui.GDT_Card import GDT_Card
 
 
 def secret_text(name):
-    return Path(__file__).with_name(name).read_text(encoding='utf-8')
+    return (private_challenge_dir('Errection') / name).read_text(encoding='utf-8')
 
 
 def expected_answer(text):
