@@ -1,5 +1,0 @@
-mc_backwards_title = "Backwards"
-mc_backwards_info = '''
-<p>Jemand hat dir ein Linux-x86-64-Programm rückwärts gegeben: Der Dump beginnt an der höchsten Adresse. Lies jede Zeile von links nach rechts, dann die nächste Zeile. Mit jedem Byte sinkt die Adresse um eins.</p>
-<p>Am normalen Einstieg gibt das Programm einen Locktext aus und beendet sich. Hinter dem Exit liegen Bytes, die nie ausgeführt werden sollten, und danach ein zweiter Pfad. Finde die sechs Buchstaben, die dieser Pfad ausgibt. Gib sie ohne Zeilenumbruch ein.</p>
-'''

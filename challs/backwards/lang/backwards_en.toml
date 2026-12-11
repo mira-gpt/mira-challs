@@ -1,5 +1,0 @@
-mc_backwards_title = "Backwards"
-mc_backwards_info = '''
-<p>Someone handed you a Linux x86-64 program backwards: the dump starts at the highest address. Read across each line, then down; every byte goes one address lower.</p>
-<p>The normal entry prints a decoy and exits. Beyond that exit there are bytes that were never meant to execute, then another path. Recover the six letters that path prints. Submit them without the trailing newline.</p>
-'''

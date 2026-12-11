@@ -1,0 +1,4 @@
+mc_decode_title = "Decode"
+mc_decode_info = '''
+<p>All you have is a hex dump of Linux x86-64 machine code. A six-letter message is hidden in it. Recover the message and submit it without a trailing newline.</p>
+'''

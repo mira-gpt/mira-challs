@@ -1,0 +1,4 @@
+mc_decode_title = "Decode"
+mc_decode_info = '''
+<p>Du hast nur einen Hexdump mit Maschinencode für Linux x86-64. Darin steckt eine Nachricht aus sechs Buchstaben. Rekonstruiere sie und gib sie ohne Zeilenumbruch ein.</p>
+'''
